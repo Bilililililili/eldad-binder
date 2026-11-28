@@ -380,8 +380,8 @@
                             location.hash = encodeURIComponent(clown);
                         } else setSubmenu(false);
                     } else if (link) {
-                        if (link.dataset.key === clown) setSubmenu(true);
-                        else if (mobile.matches) setMenu(false);
+                        if (mobile.matches) setMenu(false);
+                        else if (link.dataset.key === clown) setSubmenu(true);
                     }
                 });
                 window.addEventListener('hashchange', showPage);
