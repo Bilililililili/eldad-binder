@@ -146,7 +146,7 @@
             </ul>
         </div>
 
-        <div id="background-site"><iframe title="תוכן האתר של אלדד פריבס" name="backgrnd" id="backgrnd" scrolling="yes" src="https://docs.google.com/document/d/1m0et2yGFUoDVUjCCnqdZgVwPyfdmjhFwtf1p2NPjK2w/preview" allowfullscreen></iframe></div>
+        <div id="background-site"><iframe title="תוכן האתר של אלדד פריבס" name="backgrnd" id="backgrnd" scrolling="yes" src="https://docs.google.com/document/d/1m0et2yGFUoDVUjCCnqdZgVwPyfdmjhFwtf1p2NPjK2w/preview" allow="autoplay https://player.vimeo.com" allowfullscreen></iframe></div>
 
         <script>
             (function () {
@@ -191,7 +191,13 @@
                 function showPage() {
                     const page = selected();
                     const key = current.routes.has(page) ? page : current.home;
-                    const src = current.routes.get(key);
+                    let src = current.routes.get(key);
+                    if (src.startsWith('https://player.vimeo.com/video/')) {
+                        const video = new URL(src);
+                        video.searchParams.set('autoplay', '1');
+                        video.searchParams.set('muted', '1');
+                        src = video.href;
+                    }
                     if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
                     nav.querySelectorAll('a[data-key]').forEach(link => link.classList.toggle('active', link.dataset.key === key));
                 }
