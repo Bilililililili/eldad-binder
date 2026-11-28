@@ -195,7 +195,7 @@
                     if (src.startsWith('https://player.vimeo.com/video/')) {
                         const video = new URL(src);
                         video.searchParams.set('autoplay', '1');
-                        video.searchParams.set('muted', '1');
+                        video.searchParams.set('muted', '0');
                         src = video.href;
                     }
                     if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
